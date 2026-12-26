@@ -73,6 +73,13 @@ def reportSite(site,webparams):
 
 def saveRedirects(site,webparams):
   redirects = {}
+  if 'redirect_in' in webparams:
+    try:
+      with open(webparams['redirect_in'],'r') as infile:
+        redirects = yaml.load(infile,yaml.SafeLoader)
+    except Exception as ex:
+      print(f"Cannot read {webparams['redirect_in']}: {str(ex)}")
+
   for url in sorted(site):
     if site[url].get('redirect'):
       redirects[url] = site[url].get('redirect')

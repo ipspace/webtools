@@ -21,3 +21,4 @@ comments: remove
 output: /tmp/a
 report: stats
 redirect: /tmp/redirect.yaml
+redirect_in: ~/webtools/mediawiki/redirects-permanent.yml
