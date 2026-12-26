@@ -81,6 +81,10 @@ def saveRedirects(site,webparams):
     yaml.dump(redirects, outfile, default_flow_style=False)
     outfile.close()
 
+  with open(webparams['output']+"/redirect.yaml", 'w') as outfile:
+    yaml.dump(redirects, outfile, default_flow_style=False)
+    outfile.close()
+
 args = parseCLI()
 webparams = readConfig(args.config,args)
 
